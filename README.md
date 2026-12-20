@@ -1,9 +1,21 @@
 # Linux cgroups & Namespaces Container Isolation
-A systems-level analysis of the kernels mechanisms powering modern containerization.
 
-### 🔬 Research Highlights
-- [cite_start]**Resource Monitoring**: Implements tools to track memory RSS and CPU controllers via the `/proc` and `/sys/fs/cgroup` filesystems [cite: 644-661].
-- [cite_start]**Isolation Simulation**: Models the logic of cgroup memory limits and namespace-based process isolation [cite: 662-666].
-- **Operating Systems Focus**: Demonstrates deep understanding of Linux kernel resource management.
+Read-only Python utilities for inspecting Linux process metadata, cgroup memory limits and namespace links.
 
-[cite_start]**Tech Stack:** Python, Linux[cite: 641].
+## What is implemented
+- Reads selected process fields from `/proc/<pid>/status`.
+- Reads the cgroup v2 `memory.max` value and handles the unlimited value `max`.
+- Lists namespace symlink targets under `/proc/<pid>/ns`.
+- Uses temporary fixture files in unit tests, so tests do not require privileged access.
+
+## Run (Linux)
+```bash
+PYTHONPATH=src python -m container_inspector.cli --pid self
+```
+
+## Tests
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Python 3.10+, standard library only. The tool is read-only: it does not create namespaces, change cgroup limits, or modify kernel state.
